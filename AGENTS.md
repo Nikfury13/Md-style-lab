@@ -7,6 +7,17 @@ Two modes (each style file says which): CODE (HTML, SVG, canvas, Three.js with f
 > New in v1.4: `skills/polish/` + the polish gate in QA (text size, clutter, murky/flat frames, hook frame, hero focus, look bands) and `presets/LOOKS.md` (a premium look for every kind of video). See rule 22.
 > New in v1.3: `skills/style-master/` (learn a style deeply from refs: sound, voice, camera, complexity, script; forge original sound effects; grade against the references). See rules 18-21.
 
+## Short requests (the user only types a skill, a topic and maybe a script)
+A message like `Use zackpro. Topic: <topic>. Script: <optional>` is a COMPLETE request. Do not ask the user to repeat any rule below; follow this default workflow:
+1. **Style:** the named skill (`zackpro`, `rickpro`, `fern-style`, `vox-style`, ...). No skill named: pick the look from `presets/LOOKS.md` and say which one.
+2. **Script:** if the user gave one, keep its words EXACTLY (no added facts, numbers or quotes; it is their script). If not, research true facts and write one in the style's script rules, ~40-50 s, and pass the 8-point test (style-master B).
+3. **Length:** about 50 s unless the user says otherwise. Vertical 1080x1920.
+4. **Voice:** audition voices (`voice-audition.mjs`) and ask the user which one; continue with their pick. If they are away or said "you choose", pick by ear and say which.
+5. **Sound:** forge every sound with `forge.mjs`; never copy reference audio.
+6. **Demo first:** make a ~15 s demo of the hook plus the first beat, check the stills at phone size, run `qa.mjs` with `--page` (includes polish) and, for a look with measured bands, `polish.mjs --page ... --look <LOOK>`. Fix every FAIL (max 3 rounds). Only then render the full video and run the same checks.
+7. **Finish:** never say done until the checks pass. Reply with the file path, the check results, and anything still imperfect. Save lessons to the style file.
+Anything the user types in the request overrides this default (for example "no demo, just the full video", "15 seconds", "horizontal").
+
 ## Folders
 - `skills/`: your instructions. Read the SKILL.md for the step you are on before you start it.
   1. `style-cloner`: turn reference videos into a style file
