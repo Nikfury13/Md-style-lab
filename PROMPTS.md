@@ -45,6 +45,14 @@ Use the FERN style skill and make a 15-second video about: the Flannan Isles lig
 Swap the topic for your own idea. Anything off? Just tell it in plain words.
 
 ---
+
+## E0. The short request (works for every video, v1.4)
+Everything else is already in AGENTS.md ("Short requests"): demo first, polish checks, voice choice, forged sounds, exact script words.
+```
+Use zackpro. Topic: What If You Threw a Baseball at Light Speed?
+Script: (optional, paste it here; leave this line out and the agent writes one)
+```
+
 ## EXTRA PROMPTS (E1-E14): everything else the pack can do
 The video only needs P1-P7 above. These are for when you want more control. They use "E" numbers so they never mix up with the P prompts.
 
