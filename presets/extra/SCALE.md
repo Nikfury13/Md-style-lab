@@ -2,6 +2,7 @@
 TARGETS: shot=2.89 beat=0.7 capY=0.78 lufs=-14.3 aspect=9:16
 MODE: EXPLAINER (Three.js hero + macro cutaways inside `template/explainer.html`, overlays from `overlays.js`)
 LOOK: STUDIO-GLOSS (see `presets/LOOKS.md` and `presets/LOOKS.json`)
+Use only when the user asks for this escalation look. It is one option, not the default for "what if" videos.
 
 Measured Dec 2026 with `measure.mjs`, `look.mjs` and `camera.mjs` on ONE reference ("What Happen if you Fill a Unbreakable Bottle", 49 s, 1080x1920, 60 fps). One video is a thin sample: add 2-4 more of the channel's Shorts to `refs/scale/` and run `node skills/style-master/scripts/dna.mjs build refs/scale --name SCALE` to turn these into proper bands. The words-per-second could not be measured (the listening model was offline): measure it with `--subs` or on your machine.
 

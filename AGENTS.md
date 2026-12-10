@@ -4,7 +4,7 @@ You are working inside the Money Degree Style Lab. It copies the visual style of
 Two modes (each style file says which): CODE (HTML, SVG, canvas, Three.js with free 3D assets) and HYBRID
 (free AI stills, one per shot, edited in code with the style's real camera moves, transitions and captions).
 
-> New in v1.4: `skills/polish/` + the polish gate in QA (text size, clutter, murky/flat frames, hook frame, hero focus, look bands) and `presets/LOOKS.md` (a premium look for every kind of video). See rule 22.
+> New in v1.4: `skills/polish/` + the polish gate in QA (text size, clutter, murky/flat frames; framing and focus only per look) and `presets/LOOKS.md` (optional ready-made looks). v1.5: no look is forced; see rule 22. See rule 22.
 > New in v1.3: `skills/style-master/` (learn a style deeply from refs: sound, voice, camera, complexity, script; forge original sound effects; grade against the references). See rules 18-21.
 
 ## Folders
@@ -16,7 +16,7 @@ Two modes (each style file says which): CODE (HTML, SVG, canvas, Three.js with f
   5. `full-video-maker`: story, script, full video and upload pack, using a finished style file
   6. `voice-director`: voice per style and how to make it sound human (read before every voice)
   7. `scene-3d`: Three.js with free CC0 assets (HDRI, textures, models, mannequins); read for any 3D
-  8. `polish`: the "looks premium on a phone" bar for EVERY video in every style (text sizes, one hero, light, colour, self-review). Read before building any scene.
+  8. `polish`: the "reads well on a phone" bar for EVERY video in every style (text sizes, clutter, not murky, clear subject, self-review). Not a look. Read before building any scene.
 - `presets/`: measured recipes for the 4 main styles (VOX, RICKS, ZACK, FERN) plus more in `presets/extra/` (v1.4 adds SCALE, the "what happens if..." escalation look). If the user names one, start from it. `presets/LOOKS.md` picks a look for any topic when no style is named.
 - `skills/<name>-style/`: ready-made style skills (`vox-style`, `ricks-style`, `zack-style`, `fern-style`) and styles the user saved as their own skills. When the user asks for a video "in the X style" or "in my X style", read that SKILL.md first and follow it. When the user asks to clone a style "from scratch", don't open the matching preset or style skill.
 - `library/<style>/`: the reusable brain of each style (characters, sets, props, motion, palette). Always check it before drawing anything new.
@@ -68,4 +68,4 @@ If the folder is missing or empty, stop and tell the user in one line which fold
 20. **Measured, not imagined.** Camera moves, sound events, loudness, visual complexity and narrator pace are read with the measuring tools, because a vision model cannot see easing or hear mixed audio reliably. Say "measured" for numbers and "my reading" for meaning.
 21. **A style per family.** If references are clearly different kinds of video, split them into separate styles before measuring. Never ship a video with a style-match score under 85 without telling the user which metrics are off and why.
 
-22. **Polish bar (every video, every style).** Before building any scene read `skills/polish/SKILL.md`. With no learned style, pick a look from `presets/LOOKS.md` and write `LOOK: <NAME>` in STATUS.md. Hard limits, checked by `polish.mjs`: no text under 40 px tall (use 48+), hero numbers via `ov.stat` at 90 px+, at most 3 text pieces on screen, no HUD panels or fine print, text out of the app zones, nothing murky (brightness 14%+), frame 0 shows the whole hero centred. All labels live in HTML/SVG, never inside a WebGL canvas. Look at the preview stills at phone size (about 300 px wide) before rendering video. A video with a polish FAIL is not done.
+22. **Polish bar (every video, every style).** Before building any scene read `skills/polish/SKILL.md`. Polish is not a look: the style (or a look chosen for the topic; `presets/LOOKS.md` has options) decides backdrop, blur, colours and framing, and different beats may use different views. Write `LOOK: ...` in STATUS.md. Hard limits for every video, checked by `polish.mjs`: no text under 40 px tall (use 48+), at most 3 text pieces on screen, no HUD panels or fine print, text out of the app zones, nothing murky (brightness 14%+), real contrast, frame 0 reads instantly. Reference videos are inspiration, not templates, unless the user says copy. All labels live in HTML/SVG, never inside a WebGL canvas. Look at the preview stills at phone size (about 300 px wide) before rendering video. A video with a polish FAIL is not done.

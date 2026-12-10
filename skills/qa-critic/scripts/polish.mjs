@@ -1,7 +1,10 @@
 #!/usr/bin/env node
-// POLISH GATE (v1.4). Style-independent "does this look good on a phone" checks. Every style, every topic.
+// POLISH GATE (v1.5). Style-independent "does this look good on a phone" checks. Every style, every topic.
+// Always enforced: text size, text clutter, app safe zones, murky stretches, flat/no-contrast video.
+// Composition (centred hook frame, hero sharper than background) is a LOOK choice, not a universal rule:
+// it is only enforced when the look in presets/LOOKS.json sets "strictHero": true, or with --strict-hero. Otherwise it prints INFO.
 // qa.mjs runs it automatically. Standalone:
-//   node polish.mjs <render.mp4> [--page renders/<p>/scene.html] [--look STUDIO-GLOSS] [--min-text 40] [--max-text 3]
+//   node polish.mjs <render.mp4> [--page renders/<p>/scene.html] [--look NAME] [--strict-hero] [--min-text 40] [--max-text 3]
 //   --look NAME also grades the colour/focus numbers against presets/LOOKS.json (STUDIO-GLOSS is measured from a real reference).
 //
 // What it measures (all numbers, no opinions):
@@ -26,6 +29,10 @@ const DEFAULTS = { minText: 40, maxText: 3, heroMin: 90, textShare: 0.22, safeTo
 export async function polish({ file, page, check, opts = {} }) {
   const o = { ...DEFAULTS, ...opts };
   let darkOk = [];
+  if (o.look && o.strictHero === undefined) {
+    try { const here = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')); const L = JSON.parse(fs.readFileSync(path.resolve(here, '../../../presets/LOOKS.json'), 'utf8'))[o.look]; o.strictHero = !!L?.strictHero; } catch { o.strictHero = false; }
+  }
+  const comp = ok => (o.strictHero ? ok : (ok ? true : null));   // composition checks: FAIL only for looks that want them
 
   // ---------------- scene-page checks ----------------
   if (page) {
@@ -116,10 +123,10 @@ export async function polish({ file, page, check, opts = {} }) {
     // 7 hook frame (first 0.5 s)
     const hook = rows.filter(r => r.t <= 0.5), h0 = hook[0];
     const hookOk = h0 && h0.cx > 0.3 && h0.cx < 0.7 && h0.cy > 0.2 && h0.cy < 0.72 && mean(hook.map(r => r.edgeShare)) < 0.12;
-    check('Hook frame: one clear subject, centred, not cut by the sides', !!hookOk, h0 ? `detail centre of mass at ${(h0.cx * 100).toFixed(0)}% across, ${(h0.cy * 100).toFixed(0)}% down; ${(mean(hook.map(r => r.edgeShare)) * 100).toFixed(0)}% of the detail hugs the side edges (want under 12%). The thumbnail should show the whole hero in the middle` : 'no frames');
+    check('Hook frame: one clear subject, centred, not cut by the sides' + (o.strictHero ? '' : ' (advisory: this look does not require it)'), comp(!!hookOk), h0 ? `detail centre of mass at ${(h0.cx * 100).toFixed(0)}% across, ${(h0.cy * 100).toFixed(0)}% down; ${(mean(hook.map(r => r.edgeShare)) * 100).toFixed(0)}% of the detail hugs the side edges (want under 12%). The thumbnail should show the whole hero in the middle` : 'no frames');
     // 8 hero stands out
     const heroShare = rows.filter(r => r.centre >= 1.1).length / rows.length;
-    check('Hero stands out (centre more detailed than the borders)', heroShare >= o.heroShare, `${(heroShare * 100).toFixed(0)}% of the video has the subject sharper than the surroundings (want ${(o.heroShare * 100).toFixed(0)}%+). Blur/dim the background, simplify props, or push in on the hero`);
+    check('Hero stands out (centre more detailed than the borders)' + (o.strictHero ? '' : ' (advisory: this look does not require it)'), comp(heroShare >= o.heroShare), `${(heroShare * 100).toFixed(0)}% of the video has the subject sharper than the surroundings (want ${(o.heroShare * 100).toFixed(0)}%+). Blur/dim the background, simplify props, or push in on the hero`);
   } catch (e) { check('Polish: picture checks', null, 'skipped: ' + e.message); }
 
   // ---------------- look bands (only when --look NAME is given) ----------------
@@ -151,11 +158,11 @@ function runs(ts, step) {
 
 // ---------------- standalone ----------------
 if (process.argv[1] && import.meta.url === new URL('file://' + path.resolve(process.argv[1])).href) {
-  const a = parseArgs(), file = a._[0];
+  const a = parseArgs(process.argv.slice(2), ['strict-hero', 'verbose']), file = a._[0];
   if (!file) { console.error('usage: node polish.mjs <render.mp4> [--page scene.html] [--min-text 40] [--max-text 3]'); process.exit(1); }
   const results = [];
   const check = (name, pass, detail) => { results.push({ name, pass }); console.log(`${pass === null ? 'INFO' : pass ? 'PASS' : 'FAIL'}  ${name}: ${detail}`); };
-  const opts = {}; if (a['min-text']) opts.minText = +a['min-text']; if (a['max-text']) opts.maxText = +a['max-text']; if (a.verbose) opts.verbose = true; if (a.look) opts.look = a.look;
+  const opts = {}; if (a['min-text']) opts.minText = +a['min-text']; if (a['max-text']) opts.maxText = +a['max-text']; if (a.verbose) opts.verbose = true; if (a.look) opts.look = a.look; if (a['strict-hero']) opts.strictHero = true;
   await polish({ file, page: a.page, check, opts });
   const fails = results.filter(r => r.pass === false);
   console.log(`\n${fails.length ? `POLISH FAIL (${fails.length}): fix, re-render, run again.` : 'POLISH PASS.'}`);

@@ -27,7 +27,7 @@ Rules for every row:
 9. **Vertical 9:16:** use height (tilts, cranes, stacking) more than sideways pans. Keep text between 12% and 78% of the height and 6% from the sides (the platform UI covers the rest).
 10. **Horizontal 16:9:** wide lateral moves and layered depth work; keep the 120 px side margins.
 
-11. **Hero and text budget (v1.4).** Name the ONE hero of every row. Frame 0 shows the whole hero, centred. Max 3 text pieces on screen, none under 48 px, hero numbers via `ov.stat` near the top. Numbers escalate beat by beat. See `skills/polish/SKILL.md`.
+11. **Subject and text budget (v1.5).** Name what the viewer should look at in every row, and choose the view that explains that beat best (close-up, wide real place, map, diagram). Frame 0 must read instantly as a thumbnail. Max 3 text pieces on screen, none under 48 px; big numbers (only if the script has them) via `ov.stat`. See `skills/polish/SKILL.md`.
 
 ## Continuous styles: write a BEAT SHEET instead of shots (v1.2)
 When `measure.md` says **Pace mode: continuous** (TARGETS has `beat=`), there are no cuts to plan. Write one row per caption chunk (every `beat` seconds) with: the words spoken, what NEW thing happens on screen at that word (an object moves, a label or arrow appears, a cross-section opens, a number counts), where the camera is going, and the sound. Rules: something visibly changes on every beat; the camera keeps one continuous path (keyframes for `camera()` in explainer.html); a `softCut` blur only where the story changes place or scale; annotations (arrow, bracket, dashed line, label) appear on the exact word that names them (use `words.json`).

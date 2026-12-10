@@ -26,7 +26,7 @@ If Kokoro can't install, tell the user. Never fall back to the robotic system vo
 Own voiceover from the user (their voice or ElevenLabs): `voice-import.mjs <audio> <script.json> <outDir>` instead of tts.mjs (same output files). No voiceover: see skills/voice-director section 6.
 
 ## 2. Scene
-**First read `skills/polish/SKILL.md`** (text sizes, one hero, light, colour). If there is no learned style for the topic, pick a look in `presets/LOOKS.md` and write `LOOK: <NAME>` in STATUS.md. Hero numbers: `ov.stat(...)`, never a HUD panel. Every label in HTML/SVG, never inside the WebGL canvas.
+**First read `skills/polish/SKILL.md`** (readable text, clutter, light). The look comes from the style, or is chosen for the topic (`presets/LOOKS.md` has options) and written as `LOOK: ...` in STATUS.md. Big numbers: `ov.stat(...)`, never a HUD panel. Every label in HTML/SVG, never inside the WebGL canvas.
 Pick the template from the style file's MODE line:
 - **CODE** (Vox, maps, object stories): `template/scene.html` (+ `skills/scene-3d` for 3D).
 - **EXPLAINER** (continuous "how it works" styles: no hard cuts, one camera path, annotations on the spoken words): `template/explainer.html` + `template/overlays.js`. GSAP-free; `camera([...])` for the one continuous move, `Overlays` for arrows, dimension brackets ("1/2"), dashed guide lines, labels, pulses and counters, `softCut()` for the 5-frame blur dissolve, `captionsByBeat(WORDS, beat)` for 1-3 word captions, `sfx(name, at)` for sounds. Put pictures or a Three.js canvas (drawn inside `onSeek`) in `#world`. `Overlays.layer(world)` follows the camera, `Overlays.layer(stage)` stays fixed on screen.
