@@ -35,6 +35,7 @@ More control (full videos, batches, part 2, the critic, your own voice, picking 
 - Windows: if Antigravity can't run `npm`, it switches to `npm.cmd` by itself (AGENTS.md tells it how).
 
 ## Tips
+- Video looks cheap (tiny text, dark, busy)? Paste **E19** from PROMPTS.md: it runs the polish check on your video and fixes what fails. **E20** makes a new video in the best look for its topic.
 - Don't like the narrator? Paste **E13**: it plays your sentence in 13 voices so you pick by ear. Have your own recording or an ElevenLabs file? Paste **E14**.
 - Start with a 15-second video. Check the look, then ask for the full length.
 - The free plan has a weekly limit. Cloning a style plus the first demo uses a good part of it; later videos in a style you already built cost much less.
