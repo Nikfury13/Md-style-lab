@@ -1,5 +1,11 @@
 # MD Style Lab: what's new
 
+## v1.5 (December 2026): Generic looks
+Why: v1.4 baked one reference's look (centred hero, blurred background, studio backdrop, escalating numbers) into rules for every video. Topics need different views, so the look is now a per-video choice.
+- `skills/polish/SKILL.md` keeps only universal rules (readable text, no clutter, not murky, real contrast, clear subject) and says reference videos are inspiration, not templates.
+- `polish.mjs`: centred hook frame and hero-sharper-than-background are INFO by default; they FAIL only for looks with `"strictHero": true` (STUDIO-GLOSS) or with `--strict-hero`.
+- `presets/LOOKS.md` is a menu of options, not a mapping; zackpro no longer forces STUDIO-GLOSS; style skills, shot-director, render-engine, full-video-maker, qa-critic, AGENTS rule 22 and prompts E19-E20 updated to match.
+
 ## v1.4 (December 2026): Polish
 Why: a render can follow every style number and still look cheap (tiny HUD text, dark muddy scenes, too many colours, hero not clearest). v1.4 adds checks that measure that, for every style and topic.
 - New `skills/polish/SKILL.md`: the universal premium-on-a-phone bar (one hero, text sizes, colour/light, 3D materials, motion, self-review at phone size).

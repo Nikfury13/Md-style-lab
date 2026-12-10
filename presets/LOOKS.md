@@ -1,9 +1,9 @@
-# LOOKS: the premium look for each kind of video (v1.4)
+# LOOKS: ready-made looks you MAY use (v1.5)
 
-Use when the user did NOT name a learned style: pick the row that fits the topic, write `LOOK: <NAME>` in STATUS.md, and build every shot from that look. A learned style (`styles/<X>_STYLE.md`) always overrides this file; the text rules in `skills/polish/SKILL.md` apply to all looks.
+These are **options, not rules**. Use one when it fits the topic, borrow ideas from several, or describe your own look in STATUS.md (`LOOK: <name or short description>`). Different beats of one video may need different views (a studio close-up, then a real city, then a map): that is fine as long as the video feels like one film. Nothing here is enforced unless you pass `--look NAME` to polish.mjs. A learned style (`styles/<X>_STYLE.md`) always overrides this file; the text rules in `skills/polish/SKILL.md` apply to all looks.
 Numbers marked MEASURED come from a real reference video (see `presets/LOOKS.json`). Everything else is a starting recipe: after you clone a real reference for that kind of video with style-master, replace it with the measured numbers.
 
-## Which look for which topic
+## Starting suggestions by topic (not mandatory)
 | Topic | Look |
 |---|---|
 | "What happens if..." / extreme scale / physics / science / space / objects pushed to a limit / how things break | **STUDIO-GLOSS** |
@@ -12,9 +12,9 @@ Numbers marked MEASURED come from a real reference video (see `presets/LOOKS.jso
 | History, mysteries, disasters, true stories, crime, exploration | **DARK-CINEMA** (Fern) |
 | Tech, engineering, AI, space missions, data, systems | **BLUEPRINT-TECH** |
 | Economics, politics, business, news explainers, "why X is..." | **PAPER-DOC** (Vox) |
-| Sports / games / "what if" with a real-world setting (stadium, road, city) | **STUDIO-GLOSS**, with the real place shown as ONE clean, brightly lit, simplified set behind a centred hero (never a dark, busy game level) |
+| Sports / games / "what if" with a real-world setting (stadium, road, city) | Whatever explains it best: a real, well-lit environment, a studio close-up for the object, a map for scale. Keep sets readable, not a dark busy game level |
 
-## STUDIO-GLOSS (MEASURED from the "unbreakable bottle" reference)
+## STUDIO-GLOSS (MEASURED from the "unbreakable bottle" reference; single-object studio look, `strictHero`)
 - **Backdrop:** one saturated colour gradient, e.g. `#1F9CDE` -> `#51A9DB` (sky blue; reference palette `#05A1E5 #1F9CDE #51A9DB`). A different single colour per video is fine (orange `#F28A1E`, green `#2FBF71`, magenta `#D6338A`), but ONE per video, full-frame.
 - **Hero:** one glossy, centred object on a real wood/stone surface (reference: a wooden stool, wood `#5F342A` `#E1C186`), soft contact shadow, rim light. Hero is the only dark/light accent on the colour field.
 - **Cutaway / macro shots:** same backdrop colour, one repeated glossy shape in 2 colours (reference: red and white spheres for atoms), shallow depth of field, slow push-in.
@@ -34,5 +34,5 @@ Deep navy backdrop `#0B1F3A` -> `#123A66` with a faint grid, hero in bright whit
 ## PAPER-DOC (recipe, not yet measured)
 Warm paper `#F2EBDD`, real photos with `grayscale(1) sepia(.2) contrast(1.1)`, marker underlines in `#E4572E`, bars growing from the baseline, paper grain. See the Vox style.
 
-## Rules that make every look feel premium
-1. One backdrop colour, one hero, one accent. 2. Hero brightest/sharpest; background soft. 3. Rim light + contact shadow. 4. Escalation: each beat bigger than the last. 5. Text 48 px+, 3 pieces max, in the safe zone. 6. Frame 0 = the thumbnail.
+## What every look shares
+Only the universal rules in `skills/polish/SKILL.md`: readable text (48 px+, 3 pieces max, in the safe zone), not murky, real contrast, a clear subject in every shot, frame 0 reads instantly. Backdrop, blur, colour count, framing and escalation are per-look choices.

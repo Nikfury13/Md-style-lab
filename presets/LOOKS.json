@@ -1,14 +1,32 @@
 {
-  "_note": "Numeric bands for `polish.mjs --look NAME`. A band is checked against the MEAN of that metric over the whole video (metrics from skills/style-master/scripts/look.mjs). STUDIO-GLOSS is MEASURED from one real reference (the 'unbreakable bottle' Short, Dec 2026): widen/tighten it by adding more references and running `node skills/style-master/scripts/dna.mjs build refs/<style>`. The other looks have no measured bands yet (null): polish prints INFO for them. After you clone a real reference for one, paste its measured bands here.",
+  "_note": "Numeric bands for `polish.mjs --look NAME`. A band is checked against the MEAN of that metric over the whole video (metrics from skills/style-master/scripts/look.mjs). STUDIO-GLOSS is MEASURED from one real reference (the 'unbreakable bottle' Short, Dec 2026): widen/tighten it by adding more references and running `node skills/style-master/scripts/dna.mjs build refs/<style>`. The other looks have no measured bands yet (null): polish prints INFO for them. After you clone a real reference for one, paste its measured bands here. \"strictHero\": true makes polish.mjs FAIL (not just INFO) on the centred-hook-frame and hero-focus checks; only set it for single-object studio looks.",
   "STUDIO-GLOSS": {
     "measuredFrom": "refs/scale/bottle.mp4: brightness .438, saturation .826, paletteEntropy 1.66, dofRatio 4.15, accentCoverage .675, complexity 54.7",
     "bands": {
-      "brightness": [0.30, 0.62],
-      "saturation": [0.65, 1.0],
-      "paletteEntropy": [0.8, 2.4],
-      "dofRatio": [2.5, 9.0],
-      "accentCoverage": [0.30, 1.0],
-      "complexityIndex": [40, 68]
+      "brightness": [
+        0.3,
+        0.62
+      ],
+      "saturation": [
+        0.65,
+        1.0
+      ],
+      "paletteEntropy": [
+        0.8,
+        2.4
+      ],
+      "dofRatio": [
+        2.5,
+        9.0
+      ],
+      "accentCoverage": [
+        0.3,
+        1.0
+      ],
+      "complexityIndex": [
+        40,
+        68
+      ]
     },
     "why": {
       "saturation": "colour is punchy: a saturated backdrop, not muddy mid-tones",
@@ -17,10 +35,19 @@
       "accentCoverage": "large areas of flat saturated colour",
       "brightness": "bright, never murky",
       "complexityIndex": "detailed hero, but not cluttered"
-    }
+    },
+    "strictHero": true
   },
-  "WARM-CARE": { "bands": null },
-  "DARK-CINEMA": { "bands": null },
-  "BLUEPRINT-TECH": { "bands": null },
-  "PAPER-DOC": { "bands": null }
+  "WARM-CARE": {
+    "bands": null
+  },
+  "DARK-CINEMA": {
+    "bands": null
+  },
+  "BLUEPRINT-TECH": {
+    "bands": null
+  },
+  "PAPER-DOC": {
+    "bands": null
+  }
 }

@@ -175,10 +175,10 @@ I added more videos to refs/<style>/. Re-run Style Master phase A (A2 to A6) and
 
 ## E19. Polish pass on a video that looks cheap (v1.4)
 ```
-Read AGENTS.md and skills/polish/SKILL.md. My video is renders/<project>/<name>.mp4 and its scene is renders/<project>/scene.html. Run node skills/qa-critic/scripts/polish.mjs on it with --page and --look <LOOK> (STUDIO-GLOSS for "what happens if" and science videos). Fix every FAIL in the scene (text size, clutter, murky or flat frames, hook frame, hero focus, colours), make a phone-size contact sheet of the stills and check it by eye, re-render only what changed, and run qa.mjs again. Max 3 rounds. Tell me what changed and the final result.
+Read AGENTS.md and skills/polish/SKILL.md. My video is renders/<project>/<name>.mp4 and its scene is renders/<project>/scene.html. Run node skills/qa-critic/scripts/polish.mjs on it with --page and --look <LOOK> only if the video used a look with measured bands. Fix every FAIL in the scene (text size, clutter, murky or flat frames, anything the look requires) and consider the INFO lines, make a phone-size contact sheet of the stills and check it by eye, re-render only what changed, and run qa.mjs again. Max 3 rounds. Tell me what changed and the final result.
 ```
 
-## E20. Make a video in the premium look for its topic (v1.4)
+## E20. Make a video in a look that fits its topic (v1.5)
 ```
-Read AGENTS.md, skills/polish/SKILL.md and presets/LOOKS.md. Pick the look that fits this topic, write LOOK: <name> in STATUS.md, and make a 15-second video about: <topic>. Follow the full pipeline (script, voice, shot plan, scene, sound, preview stills checked at phone size, render) and do not say done until qa.mjs passes, polish included.
+Read AGENTS.md, skills/polish/SKILL.md and presets/LOOKS.md. Choose the look that fits this topic (LOOKS.md has options, or describe your own), write LOOK: ... in STATUS.md, and make a 15-second video about: <topic>. Follow the full pipeline (script, voice, shot plan, scene, sound, preview stills checked at phone size, render) and do not say done until qa.mjs passes, polish included.
 ```

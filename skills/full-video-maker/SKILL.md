@@ -12,7 +12,7 @@ A style file alone is a nice demo. This turns it into a channel: one line from t
 If no style is named, ask which one, listing the files in `styles/`.
 
 ## Step 0. Look
-If the user named a style, use it. Otherwise pick the look for the topic from `presets/LOOKS.md` (for example STUDIO-GLOSS for "what happens if..." and science, DARK-CINEMA for history) and read `skills/polish/SKILL.md`. Write `LOOK: <NAME>` in STATUS.md.
+If the user named a style, it decides the look. Otherwise choose a look that fits the topic (`presets/LOOKS.md` has options; you can also describe your own) and read `skills/polish/SKILL.md`. Write `LOOK: ...` in STATUS.md.
 
 ## Step 1. Story finder
 Find 5 candidate stories, then pick the best one. A good story:
